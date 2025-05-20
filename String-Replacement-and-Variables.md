@@ -7,9 +7,7 @@ A replacement pattern works like a variable - it replaces something. In your con
 The following json contains the replacement patterns `###org###` and `###role###`
 ```json
 {
-    "paths": {
-        "domain":"###org###/roles/###role###"
-    }
+    "path": "###org###/roles/###role###"
 }
 ```
 For these patterns to be replaced, you must supply two objects with a name and value property, for instance
@@ -21,22 +19,20 @@ For these patterns to be replaced, you must supply two objects with a name and v
     },
     {
         "name": "role",
-        "value": "ca"
+        "value": "oil"
     }
 ]
 ```
 Ultimately, the configuration will resolve to 
 ```json
 {
-    "paths": {
-        "domain":"snake/roles/ca"
-    }
+    "paths": "snake/roles/oil"
 }
 ```
 
 ---
-## Default replacement objects
-A few replacement objects are automatically created, so you may use their replacement patterns, without supplying replacement objects for them. These objects are `DomainNB`, `DomainFQDN` and `DomainDN`, and optionally `adsite` and `computername`. If an execution is performed in the *SNAKEOIL.COM* domain, the following replacement objects are autocreated (given that the domain's NetBIOS name is 'SNAKEOIL'): 
+## Automatic Variables
+This module will produce a few automatically created variables, so you may use their replacement patterns, without supplying replacement objects for them. These objects are `DomainNB`, `DomainFQDN` and `DomainDN`, . If an execution is performed in the *SNAKEOIL.COM* domain, the following replacement objects are autocreated (given that the domain's NetBIOS name is 'SNAKEOIL'): 
 ```json
 [
     {
