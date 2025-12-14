@@ -13,7 +13,6 @@ The following GPO version formats are supported:
 [
     {
         "alias":  "DomainControllers",
-        "scope": "domain",
         "description": "GPOs linked at Domain Controllers OU",
         "gplinks": 
         [
