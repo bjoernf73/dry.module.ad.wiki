@@ -28,26 +28,28 @@ All parts of a unix-style `path` are interpreted as OUs. To reference an object 
 
 The following group definition uses an *unix-style* `path` for it's placement in AD, but each `right` is defined with a `path` using a distingushedName (without the domain part).  
 ```json
-{
-    "name": "Right.AD.PKI.FullAccess",
-    "path": "DRY/Rights/AD/SVC",
-    "groupscope": "domainlocal",
-    "rights": [ 
-        {
-            "path": "CN=Public Key Services,CN=Services,CN=Configuration",
-            "activedirectoryrights": "GenericAll",
-            "accesscontroltype": "Allow",
-            "activedirectorysecurityinheritance": "All"
-        },
-        {
-            "path": "CN=Cert Publishers,CN=Users",
-            "activedirectoryrights": "WriteProperty",
-            "objecttype":  "Member",
-            "accesscontroltype": "Allow",
-            "activedirectorysecurityinheritance": "None"
-        }
-    ]
-}
+"security_groups": [
+    {
+        "name": "Right.AD.PKI.FullAccess",
+        "path": "DRY/Rights/AD/SVC",
+        "groupscope": "domainlocal",
+        "rights": [ 
+            {
+                "path": "CN=Public Key Services,CN=Services,CN=Configuration",
+                "activedirectoryrights": "GenericAll",
+                "accesscontroltype": "Allow",
+                "activedirectorysecurityinheritance": "All"
+            },
+            {
+                "path": "CN=Cert Publishers,CN=Users",
+                "activedirectoryrights": "WriteProperty",
+                "objecttype":  "Member",
+                "accesscontroltype": "Allow",
+                "activedirectorysecurityinheritance": "None"
+            }
+        ]
+    }
+]
 ```
 
 ---
