@@ -49,25 +49,7 @@ This module will produce a few automatically created variables, so you may use t
     }
 ]
 ```
-If you supply the parameter `-adsite s1`, then the following replacement object is automatically added: 
-```json
-[
-    {
-        "name": "adsite",
-        "value": "s1"
-    }
-]
-```
 
-If you supply the parameter `-computername sql1s1u`, then the following replacement object is automatically added: 
-```json
-[
-    {
-        "name": "computername",
-        "value": "sql1s1u"
-    }
-]
-```
 
 ---
 ## Parameters `Variables` or `VariablesPath`

@@ -5,45 +5,45 @@ The below are examples of all *json-configured* configuration types. Most proper
 "ou_schema": 
 [
     {
-        "alias": "Computer-Servers-Root",
-        "scope": [ "domain" ],
-        "tags": [ "servers" ],
-        "description": "Root OU for Server Computer Objects",
-        "paths": {
-            "domain": "###org###/Servers" 
-        }
+        "alias": "DomainControllers",
+        "description": "Domain Controllers OU",
+        "path": "Domain Controllers"
     },
     {
-        "alias": "Computer-Servers-Win-Core",
-        "scope": [ "domain" ],
-        "tags": [ "windows", "core", "servers" ],
-        "description": "OU for Windows Server Core Computer Objects",
-        "parents": [
-            {
-                "alias": "Computer-Servers-Root",
-                "parentscope" : "domain",
-                "scope": "domain",
-                "child": "Win/Core" 
-            },
-            {
-                "alias": "Computer-Servers-Root",
-                "parentscope" : "domain",
-                "scope": "site",
-                "child": "Win/Core/###adsite###" 
-            }
-        ]
-    }
+        "alias": "CompanyRoot",
+        "description": "Root OU for my resources",
+        "path": "MyCompany"
+    },
+    {
+        "alias": "ServersRoot",
+        "description": "Root OU for computer objects of servers",
+        "parent_alias": "CompanyRoot",
+        "child_path": "Servers"	
+    },
+    {
+        "alias": "ServersWin",
+        "description": "OU for computer objects of Windows servers",
+        "parent_alias": "ServersRoot",
+        "child_path": "Windows"	
+    },
+    {
+        "alias": "Groups",
+        "description": "OU for security groups",
+        "parent_alias": "CompanyRoot",
+        "child_path": "Groups"	
+    },
+    ...
 ]
 ```
 
-## `rights_groups` and their `rights`, `member` and `memberof`
+## `security_groups` and their `rights`, `member` and `memberof`
 ```json
-"rights_groups": [
+"security_groups": [
     {
-        "groupname": "Right.AD.PKI.FullAccess",
-        "alias": "Rights-SVC",
-        "scope": "domain",
-        "grouptype": "domainlocal",
+        "name": "Right.AD.PKI.FullAccess",
+        "alias": "Groups",
+        "groupscope": "domainlocal",
+        "description": "Full access to PKI",
         "rights": [ 
             {
                 "path": "CN=Public Key Services,CN=Services,CN=Configuration",
@@ -70,46 +70,7 @@ The below are examples of all *json-configured* configuration types. Most proper
     }
 ]
 ```
-## `role_groups` and their `member` and `memberof`
 
-```json
-"role_groups": 
-[
-    {
-        "groupname": "Role.AD.DomainAdmins",
-        "alias": "Roles-Protected",
-        "scope": "domain",
-        "groupdescription": "Domain Admins in domain '###DomainFQDN###'",
-        "grouptype": "global",
-        "memberof": [ 
-                "Right.AD.Group.DomainAdmins.Member"
-        ]
-    },
-    {
-        "groupname": "Role.AD.EnterpriseAdmins",
-        "alias": "Roles-Protected",
-        "scope": "domain",
-        "groupdescription": "Enterprise Admins in domain '###DomainFQDN###'",
-        "grouptype": "global",
-        "memberof": [
-            "Right.AD.Group.EnterpriseAdmins.Member"
-        ]
-    },   
-    {
-        "groupname": "Role.AD.SchemaAdmins",
-        "alias": "Roles-Protected",
-        "scope": "domain",
-        "groupdescription": "Schema Admins in domain '###DomainFQDN###'",
-        "grouptype": "global",
-        "memberof": [
-            "Right.AD.Group.SchemaAdmins.Member"
-        ],
-        "member": [
-            "SVC-CA-DeployAdmin"
-        ]
-    }
-]
-```
 
 ## `gpo_imports`
 
@@ -117,14 +78,12 @@ The below are examples of all *json-configured* configuration types. Most proper
 "gpo_imports": 
 [
     {
-        "name": "DoD Windows 10 STIG Computer v2r2",
+        "name": "DoD Windows Server 2019 Domain Controller STIG Computer v2r2",
         "type": "backup",
-        "scope": "domain"
     },
     {
-        "name": "DoD Windows 10 STIG User v2r2",
-        "type": "json",
-        "scope": "domain"
+        "name": "DoD Windows Server 2019 Domain Controller STIG User v2r2",
+        "type": "json"
     },
     {
         "name": "Site - Site Settings - v1r0",
@@ -134,8 +93,7 @@ The below are examples of all *json-configured* configuration types. Most proper
     }
     {
         "name": "Schannel Hardening - v0r4",
-        "type": "backup",
-        "scope": "domain"
+        "type": "backup"
     }
 ]
 ```
@@ -146,12 +104,11 @@ The below are examples of all *json-configured* configuration types. Most proper
 [
     {
         "alias":  "DomainControllers",
-        "scope": "domain",
         "description": "GPOs linked at Domain Controllers OU",
         "gplinks": 
         [
             {
-                "name": "###DomainNB### - Schannel Hardening - v0r4",
+                "name": "###ADSite### - Site Settings - v1r0",
                 "order": 1,
                 "enforced": true
             },
@@ -180,7 +137,6 @@ The below are examples of all *json-configured* configuration types. Most proper
     {
         "name": "Deploy-CA-Admin",
         "alias": "Users-DeployUsers",
-        "scope": [ "domain"],
         "description": "AD Certificate Services Deployment User",
         "cannotchangepassword": true,
         "passwordneverexpires": false,
@@ -196,7 +152,6 @@ The below are examples of all *json-configured* configuration types. Most proper
     {
         "name": "AnotherUser",
         "alias": "Users-EndUsers",
-        "scope": [ "domain"],
         "description": "Some random end user",
         "cannotchangepassword": false,
         "passwordneverexpires": false,
@@ -218,7 +173,6 @@ The below are examples of all *json-configured* configuration types. Most proper
     {
         "name": "Windows 10",
         "description": "Windows 10",
-        "scope": "domain",
         "queries": [
             "Select * from Win32_OperatingSystem WHERE Version LIKE \"10.0.%\" and ProductType = \"1\""
         ],
@@ -227,7 +181,6 @@ The below are examples of all *json-configured* configuration types. Most proper
     {
         "name": "Windows Server 2019",
         "description": "Windows Server 2019",
-        "scope": "domain",
         "queries": [
             "Select * from Win32_OperatingSystem WHERE Version LIKE \"10.0%\" AND (ProductType = \"2\" or ProductType = \"3\")",
             "Select * from Win32_OperatingSystem WHERE Caption LIKE \"%2019%\""
@@ -243,10 +196,5 @@ The below are examples of all *json-configured* configuration types. Most proper
 ## `ad_schema`
 ### *ASchemaUpdateFile.ldf* 
 ```ldf
-
-```
-
-### *ASchemaUpdateFile.json* 
-```json
 
 ```

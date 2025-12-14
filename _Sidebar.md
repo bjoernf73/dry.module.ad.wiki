@@ -6,7 +6,6 @@
 
 ### Concepts
 * [[String Replacement and Variables]]
-* [[Scopes]]
 * [[Paths]]
 * [[Filtering]]
 * [[Idempotence]]
